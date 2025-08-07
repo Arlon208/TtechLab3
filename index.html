@@ -1,0 +1,57 @@
+<!-- Laboratorio 3 Calculadora, realizado por Arturo Londoño. -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //Operacion de calculadora
+      let operation = " ";
+      let numb1, numb2;
+      let resultado = "operacion invalida";
+      function calc() {
+        numb1 = parseInt(prompt("Ingrese el primer numero:")); //promt que recibe el texto ingresado por el usuario y se convierte en numero
+        numb2 = parseInt(prompt("Ingrese el segundo numero:"));
+        operation = prompt(
+          "escriba la operacion que desea realizar (suma,resta,multiplicacion,division): "
+        );
+        //Condificional if para eleccion de la operacion a realizar
+        if (operation == "") {
+          return alert("Operacion Invalida");
+        } else if (operation == "suma") {
+          suma = numb1 + numb2;
+          resultado = "El resultado de la " + operation + " es " + suma;
+          return alert(resultado);
+        } else if (operation == "resta") {
+          resta = numb1 + numb2;
+          return alert(resta);
+        } else if (operation == "multiplicacion") {
+          multiplicacion = numb1 * numb2;
+          return alert(multiplicacion);
+        } else if (operation == "division") {
+          if (numb2 == 0) {
+            alert("No se puede divir por cero"); // validacion para evitar division por cero
+          } else {
+            multiplicacion = numb1 / numb2;
+            return alert(multiplicacion);
+          }
+        }
+      }
+      //Variable para el ciclo
+      let continuar = true;
+      //Ciclo While
+      while (continuar) {
+        // Código del ciclo
+        calc(); //llamado a la funcion calculadora
+        let resultado = confirm("¿Desea continuar?"); // comprobacion que permite salir del bucle
+
+        if (resultado === false) {
+          continuar = false; // Sale del ciclo si se presiona "Cancelar"
+        }
+      }
+    </script>
+  </body>
+</html>
